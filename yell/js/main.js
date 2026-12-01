@@ -817,7 +817,7 @@ function init() {
   bindEvents();
 
   let welcomed = false;
-  try { welcomed = !!localStorage.getItem(WELCOMED_KEY); } catch { welcomed = true; }
+  try { welcomed = !!localStorage.getItem(WELCOMED_KEY); } catch { welcomed = false; }
   if (!welcomed) showWelcome();
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
