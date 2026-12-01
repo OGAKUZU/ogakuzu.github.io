@@ -404,13 +404,18 @@ function renderTimerChips() {
   $('#tp-note').textContent = `${parts.join(' · ')}　⚙ 細かく設定`;
 }
 
+const fxCanvas = $('#fx');
+
 function showOverlay(el) {
+  // ゴール画面では紙ふぶきを「背景の上・カードの下」に降らせる
+  if (el === overlays.finish) el.prepend(fxCanvas);
   el.hidden = false;
   root.classList.add('locked');
 }
 
 function hideOverlay(el) {
   el.hidden = true;
+  if (el === overlays.finish && fxCanvas.parentElement === el) document.body.appendChild(fxCanvas);
   if (!anyLayerOpen()) root.classList.remove('locked');
 }
 
