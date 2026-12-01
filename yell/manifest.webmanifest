@@ -1,0 +1,17 @@
+{
+  "name": "エールブースト！ ワンタッチ声援アプリ",
+  "short_name": "エールブースト",
+  "description": "ボタンをタップすると声援が届く！タイマーなら手ぶらで自動エール。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF3E8",
+  "theme_color": "#FFF3E8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
