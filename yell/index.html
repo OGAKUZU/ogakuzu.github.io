@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="peach">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>エールブースト！ ワンタッチ声援で限界突破</title>
+  <meta name="description" content="ボタンをタップすると声援が届く！タイマーなら手ぶらで自動エール。応援キャラ・声・セリフ・色を自由にカスタムできる、ポップな応援アプリ。">
+  <meta name="theme-color" content="#FFF3E8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="エールブースト！ ワンタッチ声援で限界突破">
+  <meta property="og:description" content="「黄色い声援」で限界突破!? ワンタッチ＆手ぶらタイマーで声援が届く応援アプリ">
+  <meta property="og:url" content="https://ogakuzu.github.io/yell/">
+  <meta property="og:image" content="https://ogakuzu.github.io/yell/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="エールブースト">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Mochiy+Pop+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="bg-deco" aria-hidden="true">
+    <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i>
+    <svg class="twinkle t1" viewBox="0 0 24 24"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/></svg>
+    <svg class="twinkle t2" viewBox="0 0 24 24"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/></svg>
+    <svg class="twinkle t3" viewBox="0 0 24 24"><path d="M12 1l2.2 8.8L23 12l-8.8 2.2L12 23l-2.2-8.8L1 12l8.8-2.2z"/></svg>
+  </div>
+
+  <div class="app" id="app" data-mode="tap">
+    <header class="topbar">
+      <h1 class="logo">
+        <span class="logo-badge" aria-hidden="true">
+          <svg class="mega" viewBox="0 0 64 64">
+            <g class="ln" fill="none" stroke-width="4.5" stroke-linecap="round"><path d="M52 21l6-4.5"/><path d="M54 32h7"/><path d="M52 43l6 4.5"/></g>
+            <path class="wh" d="M21 39l3.4 13a3 3 0 0 0 2.9 2.2h2.4a2 2 0 0 0 1.9-2.6L28 41" stroke-width="4" stroke-linejoin="round"/>
+            <path class="wh" d="M14 25.5L42 12.5v39L14 38.5z" stroke-width="4" stroke-linejoin="round"/>
+            <rect class="yl" x="6.5" y="23.5" width="10" height="17" rx="4" stroke-width="4"/>
+            <ellipse class="yl" cx="43" cy="32" rx="6" ry="20.5" stroke-width="4"/>
+          </svg>
+        </span>
+        <span class="logo-text">エール<em>ブースト</em>！</span>
+      </h1>
+      <div class="mode-switch" role="tablist" aria-label="モード">
+        <i class="mode-thumb" aria-hidden="true"></i>
+        <button class="mode-tab" role="tab" data-mode="tap" aria-selected="true">👆 ワンタッチ</button>
+        <button class="mode-tab" role="tab" data-mode="timer" aria-selected="false">⏱ タイマー</button>
+      </div>
+      <button class="icon-btn" id="btn-settings" aria-label="設定をひらく">
+        <svg class="gear" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="3.6" stroke-dasharray="3.377 3.377"/>
+          <circle cx="12" cy="12" r="6.6" fill="currentColor"/>
+          <circle class="hole" cx="12" cy="12" r="2.7"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="stage">
+      <div class="cheer-area">
+        <div class="bubble" id="bubble" aria-hidden="true">
+          <span class="who" id="bubble-who">🎀</span>
+          <span class="bubble-text" id="bubble-text"></span>
+        </div>
+        <div class="cheer-wrap" id="cheer-wrap">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-deco" cx="50" cy="50" r="47"/>
+            <circle class="ring-track" cx="50" cy="50" r="47"/>
+            <circle class="ring-edge" id="ring-edge" cx="50" cy="50" r="47" pathLength="100"/>
+            <circle class="ring-prog" id="ring-prog" cx="50" cy="50" r="47" pathLength="100"/>
+          </svg>
+          <button class="cheer-btn" id="cheer-btn" aria-label="声援をもらう">
+            <span class="face face-tap">
+              <svg class="mega" viewBox="0 0 64 64" aria-hidden="true">
+                <g class="ln" fill="none" stroke-width="4.5" stroke-linecap="round"><path d="M52 21l6-4.5"/><path d="M54 32h7"/><path d="M52 43l6 4.5"/></g>
+                <path class="wh" d="M21 39l3.4 13a3 3 0 0 0 2.9 2.2h2.4a2 2 0 0 0 1.9-2.6L28 41" stroke-width="4" stroke-linejoin="round"/>
+                <path class="wh" d="M14 25.5L42 12.5v39L14 38.5z" stroke-width="4" stroke-linejoin="round"/>
+                <rect class="yl" x="6.5" y="23.5" width="10" height="17" rx="4" stroke-width="4"/>
+                <ellipse class="yl" cx="43" cy="32" rx="6" ry="20.5" stroke-width="4"/>
+              </svg>
+              <span class="cheer-label" id="cheer-label">がんばれ！</span>
+              <span class="cheer-sub">TAP!</span>
+            </span>
+            <span class="face face-timer">
+              <span class="t-label" id="t-label">タイマー</span>
+              <span class="t-time" id="t-time">03:00</span>
+              <span class="t-sub" id="t-sub">スタートで自動エール</span>
+            </span>
+          </button>
+          <div class="spurt-badge" aria-hidden="true">🔥 ラストスパート！</div>
+          <div class="combo" id="combo" aria-hidden="true"><b>×<span id="combo-n">2</span></b><small id="combo-msg">COMBO</small></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="info-row">
+          <button class="char-chip" id="char-chip" aria-haspopup="dialog" aria-label="応援キャラをえらぶ">
+            <span class="ava" id="char-ava">🎀</span>
+            <span class="char-txt"><small>応援キャラ</small><b id="char-name">黄色い声援</b></span>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="today-chip" role="status" aria-label="きょうの声援回数">
+            <small>きょう</small><b id="today-count">0</b><small>回</small>
+          </div>
+        </div>
+
+        <section class="timer-panel" aria-label="タイマー">
+          <div class="tp-setup">
+            <div class="tp-row"><span class="tp-label">時間</span><div class="chips scroll" id="dur-chips" role="radiogroup" aria-label="合計時間"></div></div>
+            <div class="tp-row"><span class="tp-label">間隔</span><div class="chips scroll" id="int-chips" role="radiogroup" aria-label="声援の間隔"></div></div>
+            <button class="pill-btn primary big" id="btn-start"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L8.5 3.94A1 1 0 0 0 7 4.8z"/></svg>スタート</button>
+            <button class="tp-note" id="tp-note" data-goto="s-timer"></button>
+          </div>
+          <div class="tp-run">
+            <button class="pill-btn" id="btn-pause"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1.6"/><rect x="14" y="4.5" width="4.5" height="15" rx="1.6"/></svg>一時停止</button>
+            <button class="pill-btn danger" id="btn-stop"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>おわる</button>
+          </div>
+        </section>
+
+        <p class="hint" id="tap-hint">押すたびに声援が届くよ！<span class="kbd-hint">（スペースキーでもOK）</span></p>
+      </div>
+    </main>
+  </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 応援キャラえらび -->
+  <div class="sheet-wrap" id="char-sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="char-title">
+      <div class="sheet-head" data-drag>
+        <span class="grab" aria-hidden="true"></span>
+        <h2 id="char-title">だれに応援してもらう？</h2>
+        <button class="icon-btn sm" data-close aria-label="とじる">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="char-grid" data-char-grid role="radiogroup" aria-label="応援キャラ"></div>
+        <button class="link-btn center" data-goto="s-voice">声やセリフをカスタマイズ →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- せってい -->
+  <div class="sheet-wrap" id="settings-sheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="set-title">
+      <div class="sheet-head" data-drag>
+        <span class="grab" aria-hidden="true"></span>
+        <h2 id="set-title">せってい</h2>
+        <button class="icon-btn sm" data-close aria-label="とじる">✕</button>
+      </div>
+      <nav class="sec-nav" id="sec-nav" aria-label="設定の項目">
+        <button data-sec="s-voice">🎀 キャラ・声</button>
+        <button data-sec="s-lines">💬 セリフ</button>
+        <button data-sec="s-rec">🎙️ マイ声援</button>
+        <button data-sec="s-sfx">🔔 効果音</button>
+        <button data-sec="s-timer">⏱ タイマー</button>
+        <button data-sec="s-look">🎨 見た目</button>
+        <button data-sec="s-ctrl">🕹 操作</button>
+        <button data-sec="s-stats">📊 きろく</button>
+        <button data-sec="s-about">📖 このアプリ</button>
+      </nav>
+      <div class="sheet-body" id="set-body">
+
+        <!-- キャラ・声 -->
+        <section class="card" id="s-voice" aria-labelledby="h-voice">
+          <div class="card-head">
+            <h3 id="h-voice">🎀 応援キャラ・声</h3>
+            <button class="mini-btn" id="voice-preview">▶ 試聴</button>
+          </div>
+          <div class="char-grid compact" data-char-grid role="radiogroup" aria-label="応援キャラ"></div>
+
+          <div class="sub-card" data-show-char="tts">
+            <p class="sub-title">「<span id="voice-char-name">黄色い声援</span>」の声</p>
+            <div class="field">
+              <label for="voice-select">読み上げボイス</label>
+              <select id="voice-select" class="select" data-key="char.voice"></select>
+              <p class="note" id="voice-note"></p>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="r-pitch">声の高さ</label><output data-for="char.pitch"></output></div>
+              <input id="r-pitch" type="range" min="0.5" max="2" step="0.05" data-key="char.pitch" data-fmt="x" data-preview>
+              <div class="range-hints"><span>低め</span><span>高め（黄色い声援）</span></div>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="r-rate">話す速さ</label><output data-for="char.rate"></output></div>
+              <input id="r-rate" type="range" min="0.6" max="1.8" step="0.05" data-key="char.rate" data-fmt="x" data-preview>
+              <div class="range-hints"><span>ゆっくり</span><span>はやい</span></div>
+            </div>
+            <button class="link-btn" id="char-reset">このキャラの声を初期設定にもどす</button>
+          </div>
+          <div class="sub-card" data-show-char="my">
+            <p>録音した声で応援します。録音は「🎙️ マイ声援」から。タイマーのアナウンスは「黄色い声援」の声が担当します。</p>
+            <button class="pill-btn sm" data-goto="s-rec">録音しにいく →</button>
+          </div>
+          <div class="sub-card" data-show-char="mix">
+            <p>毎回ちがうキャラが応援してくれます。録音があれば、マイ声援もまざります。</p>
+          </div>
+
+          <div class="field">
+            <div class="field-head"><label for="r-vvol">声の音量</label><output data-for="voiceVol"></output></div>
+            <input id="r-vvol" type="range" min="0" max="1" step="0.05" data-key="voiceVol" data-fmt="pct">
+          </div>
+          <p class="warn" id="tts-warn" hidden>この端末・ブラウザでは読み上げ音声が使えないようです。「🎙️ マイ声援」で録音した声を使ってください（吹き出しと効果音は出ます）。</p>
+        </section>
+
+        <!-- セリフ -->
+        <section class="card" id="s-lines" aria-labelledby="h-lines">
+          <div class="card-head"><h3 id="h-lines">💬 セリフ・呼び名</h3></div>
+          <div class="field">
+            <label for="name-input">あなたの呼び名</label>
+            <input id="name-input" class="text" type="text" maxlength="16" placeholder="例：たろう" data-key="name" autocomplete="nickname">
+            <div class="chips tight" data-key="honor" data-options="honors" role="radiogroup" aria-label="敬称"></div>
+            <p class="note">ときどき名前を呼んで応援してくれます。読みまちがえるときは、ひらがなで入れてね。</p>
+          </div>
+          <div class="field">
+            <label>セリフの順番</label>
+            <div class="chips" data-key="order" role="radiogroup" aria-label="セリフの順番">
+              <button class="chip" role="radio" data-v="random">🎲 ランダム</button>
+              <button class="chip" role="radio" data-v="seq">➡️ 順番どおり</button>
+            </div>
+          </div>
+          <div class="phrase-editor">
+            <div class="field-head pe-head">
+              <label for="pe-char">セリフを編集</label>
+              <select id="pe-char" class="select sm" aria-label="編集するキャラ"></select>
+            </div>
+            <div class="tabs" id="pe-tabs" role="tablist" aria-label="セリフの種類"></div>
+            <ul class="phrase-list" id="pe-list"></ul>
+            <form class="phrase-add" id="pe-add">
+              <input class="text" id="pe-input" type="text" maxlength="40" placeholder="セリフを追加" aria-label="新しいセリフ">
+              <button class="pill-btn primary sm" type="submit">追加</button>
+            </form>
+            <div class="pe-foot">
+              <button type="button" class="mini-btn" id="pe-name">＋呼び名を入れる</button>
+              <button type="button" class="link-btn" id="pe-reset">初期セリフにもどす</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- マイ声援 -->
+        <section class="card" id="s-rec" aria-labelledby="h-rec">
+          <div class="card-head"><h3 id="h-rec">🎙️ マイ声援（録音）</h3></div>
+          <p class="note">家族や友だち、大切な人の「がんばれー！」を録音しよう。応援キャラを「マイ声援」にすると、録音した声で応援してくれます（1つ6秒まで）。</p>
+          <div class="rec-box">
+            <button class="rec-btn" id="rec-btn" aria-pressed="false"><span class="rec-dot" aria-hidden="true"></span><span id="rec-label">録音する</span></button>
+            <div class="rec-info">
+              <canvas id="rec-meter" width="240" height="40" aria-hidden="true"></canvas>
+              <span id="rec-time">タップして録音（最大6秒）</span>
+            </div>
+          </div>
+          <ul class="rec-list" id="rec-list"></ul>
+          <p class="empty" id="rec-empty">まだ録音がありません</p>
+          <div class="rec-actions">
+            <label class="pill-btn sm file-btn">📁 音声ファイルを追加<input type="file" id="rec-file" accept="audio/*" multiple></label>
+            <button class="pill-btn sm primary" id="rec-use" hidden>マイ声援で応援してもらう</button>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="r-rvol">録音の音量</label><output data-for="recVol"></output></div>
+            <input id="r-rvol" type="range" min="0" max="1.5" step="0.05" data-key="recVol" data-fmt="pct">
+          </div>
+          <p class="note">🔒 録音はこの端末の中だけに保存され、どこにも送信されません。</p>
+        </section>
+
+        <!-- 効果音 -->
+        <section class="card" id="s-sfx" aria-labelledby="h-sfx">
+          <div class="card-head"><h3 id="h-sfx">🔔 効果音</h3></div>
+          <div class="row">
+            <div><b>声援といっしょに効果音</b><small>声援が鳴るたびに、歓声や拍手で盛り上げます</small></div>
+            <button class="toggle" role="switch" data-key="sfx.on" aria-label="効果音"></button>
+          </div>
+          <div data-show="sfx.on">
+            <div class="field">
+              <label>しゅるい（タップで試聴）</label>
+              <div class="chips" data-key="sfx.kind" data-options="sfx" role="radiogroup" aria-label="効果音のしゅるい"></div>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="r-svol">効果音の音量</label><output data-for="sfx.vol"></output></div>
+              <input id="r-svol" type="range" min="0" max="1" step="0.05" data-key="sfx.vol" data-fmt="pct">
+            </div>
+          </div>
+        </section>
+
+        <!-- タイマー -->
+        <section class="card" id="s-timer" aria-labelledby="h-timer">
+          <div class="card-head"><h3 id="h-timer">⏱ タイマー（手ぶらモード）</h3></div>
+          <p class="note">スタートを押したらスマホを置くだけ。決まった間隔で自動で声援が届きます。</p>
+          <div class="field">
+            <div class="field-head"><label>合計時間</label><output id="dur-out"></output></div>
+            <div class="chips" data-key="timer.duration" data-type="num" data-options="durations" role="radiogroup" aria-label="合計時間"></div>
+            <div class="stepper" aria-label="時間を細かく調整">
+              <button class="mini-btn" data-step="-60">−1分</button>
+              <button class="mini-btn" data-step="-10">−10秒</button>
+              <button class="mini-btn" data-step="10">＋10秒</button>
+              <button class="mini-btn" data-step="60">＋1分</button>
+            </div>
+          </div>
+          <div class="field" data-show="!timer.random">
+            <div class="field-head"><label for="r-int">声援の間隔</label><output data-for="timer.interval"></output></div>
+            <input id="r-int" type="range" min="5" max="120" step="5" data-key="timer.interval" data-fmt="sec">
+            <p class="note">💡 声かけの頻度をくらべた研究では、20秒・60秒ごとの声かけで成績が上がったそう。おすすめは20秒。</p>
+          </div>
+          <div class="row">
+            <div><b>ランダムな間隔にする</b><small>いつ来るかわからないドキドキ感</small></div>
+            <button class="toggle" role="switch" data-key="timer.random" aria-label="ランダムな間隔"></button>
+          </div>
+          <div class="field" data-show="timer.random">
+            <div class="field-head"><label for="r-rmin">いちばん短いとき</label><output data-for="timer.rmin"></output></div>
+            <input id="r-rmin" type="range" min="5" max="60" step="1" data-key="timer.rmin" data-fmt="sec">
+            <div class="field-head"><label for="r-rmax">いちばん長いとき</label><output data-for="timer.rmax"></output></div>
+            <input id="r-rmax" type="range" min="10" max="120" step="1" data-key="timer.rmax" data-fmt="sec">
+          </div>
+          <div class="field">
+            <label>スタート前の準備時間</label>
+            <div class="chips" data-key="timer.prep" data-type="num" data-options="preps" role="radiogroup" aria-label="準備時間"></div>
+          </div>
+          <div class="row">
+            <div><b>ラストスパート</b><small>終わりぎわは声援を多めに</small></div>
+            <button class="toggle" role="switch" data-key="timer.spurt" aria-label="ラストスパート"></button>
+          </div>
+          <div data-show="timer.spurt">
+            <div class="field">
+              <label>何秒前から？</label>
+              <div class="chips" data-key="timer.spurtSec" data-type="num" data-options="spurts" role="radiogroup" aria-label="ラストスパートの開始"></div>
+            </div>
+            <div class="field">
+              <div class="field-head"><label for="r-sev">ラストスパート中の間隔</label><output data-for="timer.spurtEvery"></output></div>
+              <input id="r-sev" type="range" min="3" max="20" step="1" data-key="timer.spurtEvery" data-fmt="sec">
+            </div>
+          </div>
+          <div class="row">
+            <div><b>残り時間をアナウンス</b><small>折り返し・残り1分・30秒・ラスト10秒（エンドレスは5分ごと）</small></div>
+            <button class="toggle" role="switch" data-key="timer.announce" aria-label="残り時間のアナウンス"></button>
+          </div>
+          <div class="row">
+            <div><b>ゴールでお祝い</b><small>ファンファーレと、ねぎらいの声</small></div>
+            <button class="toggle" role="switch" data-key="timer.finish" aria-label="ゴールでお祝い"></button>
+          </div>
+          <div class="row">
+            <div><b>画面をつけたままにする</b><small id="wake-note">タイマー中にスマホがスリープしないようにします</small></div>
+            <button class="toggle" role="switch" data-key="timer.wake" aria-label="画面をつけたままにする"></button>
+          </div>
+        </section>
+
+        <!-- 見た目 -->
+        <section class="card" id="s-look" aria-labelledby="h-look">
+          <div class="card-head"><h3 id="h-look">🎨 見た目</h3></div>
+          <div class="field">
+            <label>テーマカラー</label>
+            <div class="swatches" data-key="look.theme" data-options="themes" role="radiogroup" aria-label="テーマカラー"></div>
+          </div>
+          <div class="field">
+            <label for="label-input">ボタンの文字</label>
+            <input id="label-input" class="text" type="text" maxlength="8" placeholder="がんばれ！" data-key="look.label">
+          </div>
+          <div class="field">
+            <label>タップしたときのエフェクト</label>
+            <div class="chips" data-key="look.particle" data-options="particles" role="radiogroup" aria-label="エフェクト"></div>
+          </div>
+          <div class="row">
+            <div><b>吹き出しでセリフを表示</b></div>
+            <button class="toggle" role="switch" data-key="look.bubble" aria-label="吹き出し"></button>
+          </div>
+          <div class="row">
+            <div><b>画面フラッシュ</b></div>
+            <button class="toggle" role="switch" data-key="look.flash" aria-label="画面フラッシュ"></button>
+          </div>
+          <div class="row">
+            <div><b>ブルッとふるえる</b><small>Android など対応している端末のみ</small></div>
+            <button class="toggle" role="switch" data-key="look.vibrate" aria-label="バイブ"></button>
+          </div>
+          <div class="field">
+            <label>動きをへらす</label>
+            <div class="chips" data-key="look.motion" role="radiogroup" aria-label="動きをへらす">
+              <button class="chip" role="radio" data-v="auto">端末に合わせる</button>
+              <button class="chip" role="radio" data-v="on">へらす</button>
+              <button class="chip" role="radio" data-v="off">へらさない</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 操作 -->
+        <section class="card" id="s-ctrl" aria-labelledby="h-ctrl">
+          <div class="card-head"><h3 id="h-ctrl">🕹 操作</h3></div>
+          <div class="field">
+            <label>連打したとき</label>
+            <div class="chips" data-key="overlap" role="radiogroup" aria-label="連打したとき">
+              <button class="chip" role="radio" data-v="wait">声を最後まで聞く</button>
+              <button class="chip" role="radio" data-v="cut">すぐ次の声に切りかえ</button>
+            </div>
+            <p class="note">どちらでも、効果音とエフェクトは毎回出ます。</p>
+          </div>
+          <div class="row" data-only="audiosession">
+            <div><b>iPhoneの消音モードでも鳴らす</b><small>オンにすると、ほかのアプリの音楽が止まることがあります</small></div>
+            <button class="toggle" role="switch" data-key="forceSound" aria-label="消音モードでも鳴らす"></button>
+          </div>
+          <div class="tip">⌨️ スペースキー・Enter・矢印キーでも声援できます。Bluetoothキーボードやページめくりリモコンで、手元からポチッと。</div>
+        </section>
+
+        <!-- きろく -->
+        <section class="card" id="s-stats" aria-labelledby="h-stats">
+          <div class="card-head"><h3 id="h-stats">📊 きろく</h3></div>
+          <div class="stat-grid">
+            <div class="stat"><small>きょうの声援</small><b data-stat="today">0</b></div>
+            <div class="stat"><small>これまでの声援</small><b data-stat="total">0</b></div>
+            <div class="stat"><small>タイマー回数</small><b data-stat="sessions">0</b></div>
+            <div class="stat"><small>がんばった合計</small><b data-stat="seconds">0秒</b></div>
+            <div class="stat"><small>最長タイマー</small><b data-stat="longest">-</b></div>
+            <div class="stat"><small>最大コンボ</small><b data-stat="maxCombo">0</b></div>
+          </div>
+          <button class="link-btn danger" id="stats-reset">きろくをリセット</button>
+        </section>
+
+        <!-- このアプリについて -->
+        <section class="card" id="s-about" aria-labelledby="h-about">
+          <div class="card-head"><h3 id="h-about">📖 このアプリについて</h3></div>
+          <div class="research">
+            <p class="kicker">元になった研究</p>
+            <p>男性が自転車こぎで限界までがんばるテスト（漸増負荷テスト）で、<b>女性から声援を受けたほうが、男性からの声援より長く漕ぎ続けられた</b>という研究があります。紹介によると、その差は<b>平均約43秒</b>。同じ「がんばれ！」でも、だれの声かで発揮できる力が変わるかも…というお話です。</p>
+            <p class="cite">Impact of verbal encourager’s sex on exercise performance during an incremental load test.<br><i>BMC Sports Science, Medicine and Rehabilitation</i>（2026）<br><a href="https://link.springer.com/article/10.1186/s13102-026-01917-0" target="_blank" rel="noopener">論文をひらく ↗</a></p>
+            <p>また、声かけの頻度をくらべた研究では、<b>20秒ごと・60秒ごと</b>の声かけで成績が上がり、180秒ごとでは差が出なかったと報告されています。そこでタイマーのおすすめ間隔は<b>20秒</b>にしています。</p>
+            <p class="cite">The effects of frequency of encouragement on performance during maximal exercise testing（2002）<br><a href="https://pubmed.ncbi.nlm.nih.gov/12003280/" target="_blank" rel="noopener">PubMed ↗</a></p>
+          </div>
+          <p class="note">※ 研究の参加者は男性です。どの声がいちばん効くかは人それぞれなので、キャラや録音でいろいろ試してみてね。<br>※ 効果を保証するものではありません。体調に合わせて、無理のない範囲で使ってください。</p>
+          <div class="about-actions">
+            <button class="pill-btn sm" id="show-welcome">はじめての説明をもう一度</button>
+            <button class="link-btn danger" id="settings-reset">設定をすべて初期化</button>
+          </div>
+          <p class="ver">エールブースト！ v1.0</p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- はじめての説明 -->
+  <div class="overlay" id="welcome" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="welcome-hero" aria-hidden="true">
+        <span class="hero-btn">
+          <svg class="mega" viewBox="0 0 64 64">
+            <g class="ln" fill="none" stroke-width="4.5" stroke-linecap="round"><path d="M52 21l6-4.5"/><path d="M54 32h7"/><path d="M52 43l6 4.5"/></g>
+            <path class="wh" d="M21 39l3.4 13a3 3 0 0 0 2.9 2.2h2.4a2 2 0 0 0 1.9-2.6L28 41" stroke-width="4" stroke-linejoin="round"/>
+            <path class="wh" d="M14 25.5L42 12.5v39L14 38.5z" stroke-width="4" stroke-linejoin="round"/>
+            <rect class="yl" x="6.5" y="23.5" width="10" height="17" rx="4" stroke-width="4"/>
+            <ellipse class="yl" cx="43" cy="32" rx="6" ry="20.5" stroke-width="4"/>
+          </svg>
+        </span>
+        <i class="hero-heart h1">💗</i><i class="hero-heart h2">⭐</i><i class="hero-heart h3">✨</i>
+      </div>
+      <h2 id="welcome-title">エールブースト！へようこそ</h2>
+      <p class="lead">「がんばれ！」の声で、あとひとふんばり。</p>
+      <ul class="steps">
+        <li><span class="step-ico">👆</span><div><b>タップで声援</b><small>押すたびに応援の声が届く</small></div></li>
+        <li><span class="step-ico">⏱</span><div><b>タイマーなら手ぶら</b><small>決まった間隔で自動でエール</small></div></li>
+        <li><span class="step-ico">🎀</span><div><b>声もセリフも自由に</b><small>キャラ・呼び名・録音までカスタム</small></div></li>
+      </ul>
+      <p class="note center">🔈 音が出ます。iPhoneは消音モードをオフにしてね</p>
+      <button class="pill-btn primary big" id="welcome-go">はじめる！</button>
+      <button class="link-btn center" data-goto="s-about">研究のはなしを読む</button>
+    </div>
+  </div>
+
+  <!-- 準備カウントダウン -->
+  <div class="overlay burst" id="prep" hidden>
+    <div class="prep-inner" role="dialog" aria-modal="true" aria-labelledby="prep-title">
+      <p class="prep-title" id="prep-title">じゅんびしてね！</p>
+      <div class="prep-num" id="prep-num" aria-live="assertive">5</div>
+      <p class="prep-sub">スマホを置いて、スタートを待とう</p>
+      <div class="prep-actions">
+        <button class="pill-btn" id="prep-skip">すぐスタート</button>
+        <button class="pill-btn ghost" id="prep-cancel">やめる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ゴール -->
+  <div class="overlay burst gold" id="finish" hidden>
+    <div class="modal finish-card" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+      <div class="finish-medal" aria-hidden="true">🏅</div>
+      <h2 id="finish-title">おつかれさま！</h2>
+      <p class="finish-msg" id="finish-msg"></p>
+      <div class="finish-stats">
+        <div><small>がんばった時間</small><b id="fin-time">05:00</b></div>
+        <div><small>もらった声援</small><b><span id="fin-cheers">0</span><small>回</small></b></div>
+      </div>
+      <div class="finish-actions">
+        <button class="pill-btn primary big" id="fin-again">もう一回！</button>
+        <button class="pill-btn" id="fin-close">とじる</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
