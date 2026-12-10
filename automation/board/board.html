@@ -146,66 +146,73 @@ footer{font-size:11px;color:var(--ink-3);line-height:1.65;border-top:1px solid v
 
   <div class="top">
     <h1>朝イチ判定ボード</h1>
-    <div class="stamp">12/10 (木) 夕方 ／ ×</div>
+    <div class="stamp">12/11 (金)</div>
   </div>
 
   <section class="verdict">
-    <div class="verdict-bar" style="background:var(--hold)"></div>
+    <div class="verdict-bar" style="background:var(--go)"></div>
     <div class="verdict-in">
       <div class="eyebrow">今日の判定</div>
-      <p class="verdict-line" style="color:var(--hold)">高く始まる日。<br>寄りの値で動き方を分ける</p>
+      <p class="verdict-line" style="color:var(--go)">大きく安く始まる日。<br>選ぶなら太洋基礎</p>
       <p class="verdict-why">
-        <b>FOMCは予想どおり0.25%の利上げ（4.00〜4.25%）。</b>来年もあと2回の利上げを示しました。ドルが上がり、ドル円は161円台。<br>
-        <b>水曜の米国は、ダウ −186ドル（終わる55分前の値）。</b><br>
-        <b>CMEの日経先物は60,220円。</b>水曜の終値より約865円高い水準です（別の表示では59,680円）。
+        <b>木曜の米国は、ダウ −1,443ドル（5時台）、ナスダック −2.69%（4時台）。</b><br>
+        AIのデータセンター投資への不安と、CPIが予想どおりで利上げの見方が強まったことが重なりました。<br>
+        <b>CMEの日経先物は58,715円。</b>木曜の終値より約1,099円安い水準です。<b>今日はメジャーSQです。</b>
       </p>
     </div>
   </section>
 
   <div class="ask">
-    <b>水曜（12/9）の結果：</b>日経 <b>−657.34円（59,354.99円）</b>。安く始まるは合ったが、候補のビジ太田昭和は私の採点ミス <b>△</b>。
+    <b>木曜（12/10）の結果：</b>日経 <b>+459.05円（59,814.04円）</b>。寄りからは+92円で引き分け。35%で見送ったANYCOLORがストップ高 <b>×</b>。
   </div>
 
   <section class="strip">
-    <div class="cell"><span class="k">日経平均 12/9</span><span class="v dn">59,354.99</span><span class="d dn">−657.34</span></div>
-    <div class="cell"><span class="k">NYダウ 12/9</span><span class="v dn">50,552.36</span><span class="d dn">−186.44（途中）</span></div>
-    <div class="cell"><span class="k">米国の政策金利</span><span class="v up">4.00〜4.25%</span><span class="d up">+0.25%</span></div>
-    <div class="cell"><span class="k">ドル円</span><span class="v">161.19</span><span class="d">NYの引け</span></div>
-    <div class="cell"><span class="k">CME日経先物</span><span class="v up">60,220</span><span class="d up">終値より約 +865</span></div>
+    <div class="cell"><span class="k">日経平均 12/10</span><span class="v up">59,814.04</span><span class="d up">+459.05</span></div>
+    <div class="cell"><span class="k">NYダウ 12/10</span><span class="v dn">取得不可</span><span class="d dn">−1,443（途中）</span></div>
+    <div class="cell"><span class="k">ナスダック 12/10</span><span class="v dn">23,416.68</span><span class="d dn">−2.69%（途中）</span></div>
+    <div class="cell"><span class="k">SOX</span><span class="v">取得不可</span><span class="d">—</span></div>
+    <div class="cell"><span class="k">CME日経先物</span><span class="v dn">58,715</span><span class="d dn">終値より約 −1,099</span></div>
+  </section>
+
+  <section class="no">
+    <div class="no-h" style="color:var(--ink)">🧮 木曜の引け後の材料（開示は234件）</div>
+    <div class="tbl-wrap" style="padding:4px 10px 12px">
+      <table>
+        <tr><th>銘柄</th><th>中身</th><th>見込み</th></tr>
+        <tr><td><b>太洋基礎工業</b><br><span class="code">1758</span></td><td>今期の経常を<b>66%上方修正</b>、<b>13期ぶりの最高益</b>。配当も10円増やす。スタンダード市場</td><td class="num">60%</td></tr>
+        <tr><td><b>三井ハイテック</b><br><span class="code">6966</span></td><td>今期の経常を18%上方修正、4期ぶり最高益。配当1円増。20%に届かない</td><td class="num">30%</td></tr>
+        <tr><td><b>セプテーニHD</b><br><span class="code">4293</span></td><td>今期の最終を13%上方修正、最高益を上乗せ。配当1円増</td><td class="num">25%</td></tr>
+      </table>
+    </div>
+    <p class="why" style="padding-top:0"><b>太洋基礎は「20%以上の修正＋最高益＋増配」で、これまで7戦7勝の形です。</b>同じ日の開示も全部確かめました（新しい株を出す話はなし）。ただし相場全体は大きく安い日です。</p>
   </section>
 
   <section class="plan">
-    <div class="plan-h">今日の動き方（寄りの値で分ける）</div>
+    <div class="plan-h">今日の動き方</div>
     <ol class="steps">
-      <li><b>寄りが 59,800円より下なら、追わないをやめる</b><span class="sub">ただし12/2は、前場で上げきって後場に戻した</span></li>
-      <li><b>寄りが 60,200円前後なら、追わない</b><span class="sub">先物の分だけ、すでに値段に入っている</span></li>
-      <li><b>今夜は米国の消費者物価（CPI）、明日はメジャーSQ</b><span class="sub">結果で大きく動くことがある</span></li>
+      <li><b>全体は追わない</b><span class="sub">11/20は寄りのあと戻らず、下げ幅を広げた</span></li>
+      <li><b>太洋基礎は、寄りで大きく高く始まったら追わない</b><span class="sub">11/20のピクスタは、全体が−3,000円の日でもストップ高だった</span></li>
+      <li><b>SQの日は、寄りの値が荒れやすい</b><span class="sub">寄りの数分は様子を見る</span></li>
     </ol>
   </section>
 
   <section class="no">
-    <div class="no-h" style="color:var(--ink)">🧮 水曜の引け後の材料（開示は129件）</div>
-    <div class="tbl-wrap" style="padding:4px 10px 12px">
-      <table>
-        <tr><th>銘柄</th><th>中身</th><th>見込み</th></tr>
-        <tr><td><b>ANYCOLOR</b><br><span class="code">5032</span></td><td>今期の経常を190億（予想の真ん中）→230億円に上方修正（約+21%）。減益予想から<b>一転して増益</b>。配当は62→80円</td><td class="num">35%</td></tr>
-        <tr><td><b>アシックス</b><br><span class="code">7936</span></td><td>配当を増やし、株の2.1%を消す。幅は取得不可。大型株</td><td class="num">25%</td></tr>
-        <tr><td><b>ZUU</b><br><span class="code">4387</span></td><td>今期の経常を25%上方修正、最高益。ただし株主優待はやめる</td><td class="num">20%</td></tr>
-      </table>
-    </div>
-    <p class="why" style="padding-top:0"><b>40%を超える候補はありません。</b>ANYCOLORは最高益かどうかが取得不可なので、減点を残しています。3銘柄とも、同じ日の開示をすべて確かめました。</p>
+    <div class="no-h">🏷 TOB（別枠）</div>
+    <ul>
+      <li><b>スバル興業（9632）</b>：前田道路がTOBをする。会社は賛成。配当はなし、優待もやめる。価格は取得不可</li>
+    </ul>
   </section>
 
   <section class="no">
-    <div class="no-h">👀 見るだけ</div>
+    <div class="no-h">⚠ 下がりやすい</div>
     <ul>
-      <li><b>カカクコム（2371）</b>：TOBの条件をまた変えた（16:30）。中身は取得不可。今日が期限だった</li>
+      <li><b>エア・ウォーター（4088）</b>：伊藤忠に1,715万株の新しい株を出す（資本業務提携）。1株の価値が薄まる</li>
+      <li><b>スリー・ディー・マトリックス（7777）</b>：上期の経常が81%減益</li>
     </ul>
   </section>
 
   <section class="events">
-    <div class="ev hot"><span class="when">12/10 夜</span><span class="what">米国の消費者物価（CPI）</span><span class="lv">★★★</span></div>
-    <div class="ev"><span class="when">12/11</span><span class="what">メジャーSQ（先物とオプションの清算日）</span><span class="lv">★★</span></div>
+    <div class="ev hot"><span class="when">12/11</span><span class="what">メジャーSQ（先物とオプションの清算日）</span><span class="lv">★★★</span></div>
     <div class="ev"><span class="when">12/21〜</span><span class="what">キオクシアの自社株買いが始まる</span><span class="lv">★★</span></div>
   </section>
 
@@ -217,9 +224,9 @@ footer{font-size:11px;color:var(--ink-3);line-height:1.65;border-top:1px solid v
     <div class="body">
       <div class="tbl-wrap"><table>
         <tr><th>言葉</th><th>意味</th></tr>
-        <tr><td><b>利上げ</b></td><td>中央銀行が金利を上げること。株には向かい風になりやすい</td></tr>
-        <tr><td><b>一転増益</b></td><td>利益が減る予想だったのに、増える予想に変わること</td></tr>
-        <tr><td><b>メジャーSQ</b></td><td>3か月に1度、先物とオプションの清算をする日。値動きが荒くなりやすい</td></tr>
+        <tr><td><b>13期ぶり最高益</b></td><td>13年前の決算以来の、いちばん大きい利益</td></tr>
+        <tr><td><b>メジャーSQ</b></td><td>3か月に1度、先物とオプションの清算をする日。寄りの値が荒れやすい</td></tr>
+        <tr><td><b>データセンター</b></td><td>AIを動かすコンピューターを集めた建物。建設が止まると、関連の株が売られる</td></tr>
       </table></div>
     </div>
   </details>
@@ -316,9 +323,9 @@ footer{font-size:11px;color:var(--ink-3);line-height:1.65;border-top:1px solid v
   <details>
     <summary><span class="tag">正直</span>取れていないもの</summary>
     <div class="body">
-      <p><b>今朝はドライブのCSV（12/9、129件）を読みました。</b></p>
-      <p><b>日経先物の値が2つあります。</b>みんかぶは60,220円（CME）、日経の表示は59,680円（+430円）です。どちらの値かで、寄りの読みは変わります。<b>境目は60,220円をもとにしています。</b></p>
-      <p><b>ナスダック・SOXの終値、米10年債は取得不可です。</b>株探のまとめにあったオークマの売り出し・テンポスの下方修正は、12/9のCSVで確かめられなかったので載せていません。</p>
+      <p><b>今朝はドライブのCSV（12/10、234件）を読みました。</b></p>
+      <p><b>ダウの値は5時台の見出し（−1,443ドル）だけで、水準は取得不可です。</b>ナスダックは4時台の値です。SOX、米10年債、CPIの数字は取得不可です。</p>
+      <p><b>スバル興業のTOB価格、太洋基礎の修正後の金額は取得不可です。</b>太洋基礎の66%・13期ぶり・10円は株探のまとめの数字です。</p>
     </div>
   </details>
 
