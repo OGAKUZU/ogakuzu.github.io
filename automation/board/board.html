@@ -146,68 +146,79 @@ footer{font-size:11px;color:var(--ink-3);line-height:1.65;border-top:1px solid v
 
   <div class="top">
     <h1>朝イチ判定ボード</h1>
-    <div class="stamp">12/23 (水) 夕方 ／ ◎</div>
+    <div class="stamp">12/24 (木)</div>
   </div>
 
   <section class="verdict">
     <div class="verdict-bar" style="background:var(--hold)"></div>
     <div class="verdict-in">
       <div class="eyebrow">今日の判定</div>
-      <p class="verdict-line" style="color:var(--hold)">やや安く始まる日。<br>半導体は追わない</p>
+      <p class="verdict-line" style="color:var(--hold)">高く始まる日。<br>寄りの値で動き方を分ける</p>
       <p class="verdict-why">
-        <b>火曜の米国は、ナスダック −1.2%（4時台）、ダウ −66ドル（5時台）。</b>米議会が半導体の輸出規制法案を通し、半導体株が売られました。<br>
-        <b>CMEの日経先物は60,830円。</b>火曜の終値より約184円安い水準です。<br>
-        <b>40%を超える候補はありません。</b>サンリツのTOBは別枠です。
+        <b>水曜の米国は、ダウ +232ドル、ナスダック +0.76%（終わる前の値）。</b>前の日の半導体安から戻りました。<br>
+        <b>CMEの日経先物は60,855円。</b>水曜の終値より約658円高い水準です。<br>
+        <b>40%を超える候補はありません。</b>
       </p>
     </div>
   </section>
 
   <div class="ask">
-    <b>火曜（12/22）の結果：</b>日経 <b>−425.16円（61,013.60円）</b>。寄りはCMEどおり。見るだけに置いたペプチドリームが+11% <b>△</b>。
+    <b>水曜（12/23）の結果：</b>日経 <b>−816.97円（60,196.63円）</b>。寄り−171円、半導体が売られた <b>◎</b>。
   </div>
 
   <section class="strip">
-    <div class="cell"><span class="k">日経平均 12/22</span><span class="v dn">61,013.60</span><span class="d dn">−425.16</span></div>
-    <div class="cell"><span class="k">NYダウ 12/22</span><span class="v">取得不可</span><span class="d dn">−66（途中）</span></div>
-    <div class="cell"><span class="k">ナスダック 12/22</span><span class="v">取得不可</span><span class="d dn">−1.2%（途中）</span></div>
-    <div class="cell"><span class="k">SOX</span><span class="v">取得不可</span><span class="d dn">半導体安</span></div>
-    <div class="cell"><span class="k">CME日経先物</span><span class="v dn">60,830</span><span class="d dn">終値より約 −184</span></div>
+    <div class="cell"><span class="k">日経平均 12/23</span><span class="v dn">60,196.63</span><span class="d dn">−816.97</span></div>
+    <div class="cell"><span class="k">NYダウ 12/23</span><span class="v up">50,017.15</span><span class="d up">+235.92（途中）</span></div>
+    <div class="cell"><span class="k">ナスダック 12/23</span><span class="v">取得不可</span><span class="d up">+0.76%（途中）</span></div>
+    <div class="cell"><span class="k">SOX</span><span class="v">取得不可</span><span class="d">—</span></div>
+    <div class="cell"><span class="k">CME日経先物</span><span class="v up">60,855</span><span class="d up">終値より約 +658</span></div>
+  </section>
+
+  <section class="plan">
+    <div class="plan-h">今日の動き方（寄りの値で分ける）</div>
+    <ol class="steps">
+      <li><b>寄りが 60,690円より下なら、追わないをやめる</b><span class="sub">水曜の終値に、先物の上げの3/4（約490円）を足した値</span></li>
+      <li><b>寄りが 60,850円前後なら、追わない</b><span class="sub">先物の分だけ、すでに値段に入っている</span></li>
+    </ol>
+  </section>
+
+  <section class="no">
+    <div class="no-h" style="color:var(--ink)">🧮 水曜の引け後の材料（開示は247件）</div>
+    <div class="tbl-wrap" style="padding:4px 10px 12px">
+      <table>
+        <tr><th>銘柄</th><th>中身</th><th>見込み</th></tr>
+        <tr><td><b>バーチャレクス</b><br><span class="code">6193</span></td><td>上場10周年の記念配当で、今期の配当を<b>15円</b>増やす。自社株買いも決めた（大きさは取得不可）。グロース市場</td><td class="num">35%</td></tr>
+        <tr><td><b>ネクセラファーマ</b><br><span class="code">4565</span></td><td>提携先の米社が薬の試験を始め、約20億円の一時金を受け取る</td><td class="num">25%</td></tr>
+        <tr><td><b>JCRファーマ</b><br><span class="code">4552</span></td><td>伊製薬Italfarmacoと資本業務提携。新しい薬の候補を海外で売る契約も結んだ。金額は取得不可</td><td class="num">25%</td></tr>
+        <tr><td><b>エスコン</b><br><span class="code">8892</span></td><td>通期の業績予想を上方修正。幅は取得不可</td><td class="num">25%</td></tr>
+      </table>
+    </div>
+    <p class="why" style="padding-top:0"><b>40%を超える候補はありません。</b>JCRは、製薬会社との契約は金額不明でも載せるルール（12/22）で入れました。</p>
   </section>
 
   <section class="no">
     <div class="no-h">🏷 TOB（別枠）</div>
     <ul>
-      <li><b>サンリツ（9366）</b>：上組（9364）がTOB。<b>1株3,300円は、直前の終値の約2.7倍。</b>会社は賛成。1日に上がれるのは300円までなので、3,300円には何日もかかる。<b>上がる見込みは高いが、今日は買えないことが多い</b></li>
+      <li><b>サンリツ（9366）</b>：昨日はS高の買い気配で1,545円。TOBの3,300円まで遠く、今日も買えないことが多い</li>
     </ul>
-  </section>
-
-  <section class="no">
-    <div class="no-h" style="color:var(--ink)">🧮 火曜の引け後の材料（開示は240件）</div>
-    <div class="tbl-wrap" style="padding:4px 10px 12px">
-      <table>
-        <tr><th>銘柄</th><th>中身</th><th>見込み</th></tr>
-        <tr><td><b>ウィルグループ</b><br><span class="code">6089</span></td><td>自社株買いを決めた。大きさは取得不可</td><td class="num">25%</td></tr>
-        <tr><td><b>グローバルセキュ</b><br><span class="code">4417</span></td><td>オムロン デジタルと業務提携。グロース市場</td><td class="num">25%</td></tr>
-        <tr><td><b>三井松島HD</b><br><span class="code">1518</span></td><td>株の<b>5.3%</b>（50億円）を上限に自社株買い。ただし同じ日にボルカノを買収する（買う側は減点）</td><td class="num">20%</td></tr>
-      </table>
-    </div>
-    <p class="why" style="padding-top:0"><b>40%を超える候補はありません。</b>三井松島は、同じ日の開示をすべて見て点を付けました。</p>
   </section>
 
   <section class="no">
     <div class="no-h">👀 見るだけ</div>
     <ul>
-      <li><b>クラボウ（3106）・天龍製鋸（5945）・カンダ（9059）</b>：今朝ToSTNeT-3で自社株を買う。大株主の売り先のことが多い</li>
-      <li><b>スローガン（9253）</b>：配当予想を修正。向きは取得不可。グロース市場</li>
+      <li><b>メディシノバ（4875）</b>：ALSの薬の大きな試験の結果を出した（20:00）。良し悪しは取得不可。大きく動くことがある</li>
+      <li><b>クリエート（5187）</b>：株の10.3%にあたる自社株を消す（12/30）</li>
+      <li><b>ヒロセ電（6806）・Zenmu（338A）</b>：自社株買い・大型受注。大きさは取得不可</li>
+      <li><b>相模ゴム（5194）・セルソース（4880）</b>：今朝ToSTNeT-3で自社株を買う。大株主の売り先のことが多い</li>
     </ul>
   </section>
 
   <section class="no">
     <div class="no-h">⚠ 下がりやすい</div>
     <ul>
-      <li><b>アドバンテスト・東エレクなど半導体</b>：米国の半導体安が続くか</li>
-      <li><b>LAホールディングス（2986）</b>：今期の経常利益を37%下方修正（18:30）</li>
-      <li><b>日本化薬（4272）</b>：決算の発表を延期した（17:00）</li>
+      <li><b>ヘリオス（4593）</b>：198円で新しい株を出す（第三者割当）</li>
+      <li><b>ぐるなび（2440）・クルーズ（2138）</b>：今期の利益予想を下方修正</li>
+      <li><b>DELTA-P（4598）</b>：株が増える新株予約権を出す</li>
     </ul>
   </section>
 
@@ -224,9 +235,9 @@ footer{font-size:11px;color:var(--ink-3);line-height:1.65;border-top:1px solid v
     <div class="body">
       <div class="tbl-wrap"><table>
         <tr><th>言葉</th><th>意味</th></tr>
-        <tr><td><b>TOB</b></td><td>決まった値段で、市場の外から株を買い集めること。会社ごと買うときに使う</td></tr>
-        <tr><td><b>値幅制限</b></td><td>1日に動ける値段の上限。1,000〜1,500円の株なら上下300円まで</td></tr>
-        <tr><td><b>輸出規制</b></td><td>国が、ある品物を外国へ売ることを止めたり制限したりすること</td></tr>
+        <tr><td><b>記念配当</b></td><td>お祝いの年だけ上乗せする配当。来年も続くとは限らない</td></tr>
+        <tr><td><b>自社株の消却</b></td><td>会社が持っている自分の株を消すこと。市場に出回る株の数は変わらない</td></tr>
+        <tr><td><b>一時金（マイルストーン）</b></td><td>薬の開発が一段進むごとに、提携先から受け取るお金</td></tr>
       </table></div>
     </div>
   </details>
@@ -332,9 +343,9 @@ footer{font-size:11px;color:var(--ink-3);line-height:1.65;border-top:1px solid v
   <details>
     <summary><span class="tag">正直</span>取れていないもの</summary>
     <div class="body">
-      <p><b>今朝はドライブのCSV（12/22、240件）を読みました。</b>開示の原文は開けず、サンリツと三井松島の数字は報道（株探など）からです。</p>
-      <p><b>サンリツの「直前の終値」は、報道で1,234円と1,245円に分かれています。</b>どちらでも約2.7倍です。</p>
-      <p><b>SOXの終値、米10年債、ドル円は取得不可です。</b>米国株とCMEは4〜5時台の値です。</p>
+      <p><b>今朝はドライブのCSV（12/23、247件）を読みました。</b>開示の原文は開けず、数字は株探の一覧からです。</p>
+      <p><b>株探の検索結果には、別の年の同じ名前の記事も混ざっていました。</b>載せた会社は、すべて今年のCSVに開示があることを確かめました。</p>
+      <p><b>SOX、米10年債、ドル円は取得不可です。</b>米国株は4〜5時台、CMEは5時台の値です。</p>
     </div>
   </details>
 
