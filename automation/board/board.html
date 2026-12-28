@@ -146,76 +146,83 @@ footer{font-size:11px;color:var(--ink-3);line-height:1.65;border-top:1px solid v
 
   <div class="top">
     <h1>朝イチ判定ボード</h1>
-    <div class="stamp">12/28 (月) 夕方 ／ ◎</div>
+    <div class="stamp">12/29 (火)</div>
   </div>
 
   <section class="verdict">
     <div class="verdict-bar" style="background:var(--hold)"></div>
     <div class="verdict-in">
       <div class="eyebrow">今日の判定</div>
-      <p class="verdict-line" style="color:var(--hold)">ほぼ同じ値で始まる日。<br>候補は35%まで</p>
+      <p class="verdict-line" style="color:var(--hold)">高く始まる日。<br>寄りの値で動き方を分ける</p>
       <p class="verdict-why">
-        <b>金曜の米国は休みでした。</b>木曜はダウ +432ドル、SOX −88でした。<br>
-        <b>大阪の夜間の先物は60,240円、−10円で終わりました。</b>金曜の終値とほぼ同じです。<br>
-        <b>今日は12月の権利付き最終日です。</b>配当や優待をもらう買いが入りやすい日です。週末に大きなニュースは見つかりませんでした。
+        <b>米軍がキューバを攻撃しました。</b>月曜の米国は、ダウ −14ドル、ナスダック −0.46%（終わる前の値）と小幅安でした。<br>
+        <b>CMEの日経先物は60,770円。</b>月曜の終値より約823円高い水準です。大阪の夜間も60,750円（+690円）でした。<br>
+        <b>今日は権利落ち日です。</b>配当の分だけ、少し下がりやすくなります。
       </p>
     </div>
   </section>
 
   <div class="ask">
-    <b>金曜（12/25）の結果：</b>日経 <b>−370.35円（60,245.04円）</b>。寄り−122円で「やや安く」が合った <b>◎</b>。<br><b>今週（12/21〜12/25）は ◎4・△1。</b>
+    <b>月曜（12/28）の結果：</b>日経 <b>−297.77円（59,947.27円）</b>。寄りはほぼ同じ。筆頭のアイリッジがS高 <b>◎</b>。rakumoを下げ側に置いたのは誤りでした。
   </div>
 
   <section class="strip">
-    <div class="cell"><span class="k">日経平均 12/25</span><span class="v dn">60,245.04</span><span class="d dn">−370.35</span></div>
-    <div class="cell"><span class="k">NYダウ 12/24</span><span class="v up">50,539.15</span><span class="d up">+432.69</span></div>
-    <div class="cell"><span class="k">ナスダック 12/24</span><span class="v up">25,187.15</span><span class="d up">+158.19</span></div>
-    <div class="cell"><span class="k">SOX 12/24</span><span class="v dn">9,743.25</span><span class="d dn">−88.01</span></div>
-    <div class="cell"><span class="k">夜間の日経先物</span><span class="v">60,240</span><span class="d">−10（3月限）</span></div>
+    <div class="cell"><span class="k">日経平均 12/28</span><span class="v dn">59,947.27</span><span class="d dn">−297.77</span></div>
+    <div class="cell"><span class="k">NYダウ 12/28</span><span class="v dn">50,525.07</span><span class="d dn">−14.08（途中）</span></div>
+    <div class="cell"><span class="k">ナスダック 12/28</span><span class="v dn">25,071.36</span><span class="d dn">−0.46%（途中）</span></div>
+    <div class="cell"><span class="k">SOX</span><span class="v">取得不可</span><span class="d">—</span></div>
+    <div class="cell"><span class="k">CME日経先物</span><span class="v up">60,770</span><span class="d up">終値より約 +823</span></div>
+  </section>
+
+  <section class="plan">
+    <div class="plan-h">今日の動き方（寄りの値で分ける）</div>
+    <ol class="steps">
+      <li><b>寄りが 60,560円より下なら、追わないをやめる</b><span class="sub">月曜の終値に、先物の上げの3/4（約620円）を足した値</span></li>
+      <li><b>寄りが 60,770円前後なら、追わない</b><span class="sub">先物の分だけ、すでに値段に入っている</span></li>
+      <li><b>キューバの続報で大きく動くことがある</b><span class="sub">報復があれば、米国はさらに攻撃すると言っている</span></li>
+    </ol>
+  </section>
+
+  <section class="no">
+    <div class="no-h" style="color:var(--ink)">🧮 月曜の引け後の材料（開示は156件）</div>
+    <div class="tbl-wrap" style="padding:4px 10px 12px">
+      <table>
+        <tr><th>銘柄</th><th>中身</th><th>見込み</th></tr>
+        <tr><td><b>VIS</b><br><span class="code">130A</span></td><td>エーザイのがんの薬の候補を、世界中で扱う権利を得た。金額は取得不可。グロース市場</td><td class="num">25%</td></tr>
+        <tr><td><b>クスリのアオキ</b><br><span class="code">3549</span></td><td>自社株買いを決めた。大きさは取得不可。中間決算も出た</td><td class="num">25%</td></tr>
+        <tr><td><b>池田泉州</b><br><span class="code">8714</span></td><td>自社株買いを決めた。大きさは取得不可</td><td class="num">25%</td></tr>
+      </table>
+    </div>
+    <p class="why" style="padding-top:0"><b>40%を超える候補はありません。</b>どれも幅が分かりません。</p>
   </section>
 
   <section class="no">
     <div class="no-h">🏷 TOB（別枠）</div>
     <ul>
-      <li><b>不動テトラ（1813）</b>：鹿島（1812）がTOB。<b>1株5,800円は、12/24の終値2,840円の約2倍。</b>会社は賛成。筆頭株主のエフィッシモ（29.41%）は応募しない。金曜の終値は2,947円（+3.76%）。今日のS高は3,447円で、5,800円には何日もかかる。<b>今日は買えないことが多い</b></li>
+      <li><b>カカクコム（2371）</b>：Kamgras系のTOBの条件を、また変えた（17:30）。新しい価格は取得不可</li>
     </ul>
-  </section>
-
-  <section class="no">
-    <div class="no-h" style="color:var(--ink)">🧮 金曜の引け後の材料（開示は348件）</div>
-    <div class="tbl-wrap" style="padding:4px 10px 12px">
-      <table>
-        <tr><th>銘柄</th><th>中身</th><th>見込み</th></tr>
-        <tr><td><b>アイリッジ</b><br><span class="code">3917</span></td><td>初めての配当で<b>24円</b>（普通12円＋特別12円）。配当の方針も変える。グロース市場</td><td class="num">35%</td></tr>
-        <tr><td><b>東京製綱</b><br><span class="code">5981</span></td><td>年間の配当を<b>80円</b>に増やす（創業140周年の記念10円を含む）</td><td class="num">35%</td></tr>
-        <tr><td><b>西松屋チェーン</b><br><span class="code">7545</span></td><td>10億円を上限に自社株買い（10月の3億円に続く）。3Qは増収減益</td><td class="num">25%</td></tr>
-        <tr><td><b>ヤーマン</b><br><span class="code">6630</span></td><td>通期の業績予想を上方修正。幅は取得不可</td><td class="num">25%</td></tr>
-      </table>
-    </div>
-    <p class="why" style="padding-top:0"><b>40%を超える候補はありません。</b>アイリッジと東京製綱は、配当の額が分かったので点を足しました。</p>
   </section>
 
   <section class="no">
     <div class="no-h">👀 見るだけ</div>
     <ul>
-      <li><b>JT（2914）</b>：英インペリアル・ブランズの買収を検討（金曜朝・第2報）</li>
-      <li><b>ジョイフル本田（3191）・アークランズ（9842）</b>：経営統合の最終契約。4月に発表ずみ</li>
-      <li><b>大垣共立銀（8361）・かんぽ生命（7181）</b>：自社株買い。大きさは取得不可</li>
+      <li><b>キオクシア（285A）</b>：大株主が変わった（16:00）。中身は取得不可</li>
+      <li><b>CAICA D（2315）</b>：今朝ToSTNeT-3で自社株を買う。売るのは大株主のフィスコ（3807）</li>
+      <li><b>レナサイエンス（4889）</b>：肺がんの医師主導の試験の最終結果を出した。良し悪しは取得不可</li>
     </ul>
   </section>
 
   <section class="no">
     <div class="no-h">⚠ 下がりやすい</div>
     <ul>
-      <li><b>rakumo（4060）</b>：減損を出し、業績予想を下方修正</li>
-      <li><b>バルミューダ（6612）</b>：北米での販売を休み、特別損失を出す見込み</li>
-      <li><b>ハンワホームズ（275A）</b>：業績予想を取り下げた</li>
+      <li><b>アクセルスペース（402A）</b>：株が増える新株予約権の大量行使</li>
+      <li><b>ウェッジHD（2388）</b>：内部統制に重い不備があった</li>
     </ul>
+    <p class="why" style="padding-top:0">2社とも、同じ日のほかの開示を確かめました（12/28のルール）。</p>
   </section>
 
   <section class="events">
-    <div class="ev hot"><span class="when">今日</span><span class="what">12月の配当・優待の権利付き最終日。米国の市場も今夜再開</span><span class="lv">★★</span></div>
-    <div class="ev"><span class="when">12/29</span><span class="what">権利落ち日。配当の分だけ下がりやすい</span><span class="lv">★</span></div>
+    <div class="ev hot"><span class="when">今日</span><span class="what">権利落ち日。配当の分だけ下がりやすい</span><span class="lv">★</span></div>
     <div class="ev"><span class="when">12/30</span><span class="what">今年最後の取引日（大納会）</span><span class="lv">★</span></div>
   </section>
 
@@ -227,9 +234,9 @@ footer{font-size:11px;color:var(--ink-3);line-height:1.65;border-top:1px solid v
     <div class="body">
       <div class="tbl-wrap"><table>
         <tr><th>言葉</th><th>意味</th></tr>
-        <tr><td><b>権利付き最終日</b></td><td>この日に株を持っていれば、配当や優待がもらえる最後の日</td></tr>
-        <tr><td><b>権利落ち日</b></td><td>権利付き最終日の次の日。配当をもらう権利がなくなる分、株価が下がりやすい</td></tr>
-        <tr><td><b>特別配当</b></td><td>ふだんの配当とは別に、その年だけ上乗せする配当</td></tr>
+        <tr><td><b>権利落ち日</b></td><td>配当をもらう権利がなくなる日。その分、株価が下がりやすい</td></tr>
+        <tr><td><b>ライセンス</b></td><td>ほかの会社が持つ薬や技術を、使ったり売ったりしてよい権利</td></tr>
+        <tr><td><b>境目（3/4）</b></td><td>前の日の終値と先物の差の4分の3。寄りがこれより下なら「出遅れ」と見る</td></tr>
       </table></div>
     </div>
   </details>
@@ -338,9 +345,9 @@ footer{font-size:11px;color:var(--ink-3);line-height:1.65;border-top:1px solid v
   <details>
     <summary><span class="tag">正直</span>取れていないもの</summary>
     <div class="body">
-      <p><b>今朝はドライブのCSV（12/25、348件）を読みました。</b>開示の原文は開けず、配当やTOBの数字は報道（株探・ロイターなど）からです。</p>
-      <p><b>CMEの日経先物、米10年債、ドル円は取得不可です。</b>米国は金曜が休みでした。夜間の先物は大阪の3月限です。</p>
-      <p><b>週末のニュースを見直しましたが、大きな材料は見つかりませんでした。</b></p>
+      <p><b>今朝はドライブのCSV（12/28、156件）を読みました。</b>開示の原文は開けず、候補の幅は取得不可です。</p>
+      <p><b>SOX、米10年債、ドル円は取得不可です。</b>円安が進んだという記事はありますが、出どころが個人のブログなので数字は載せていません。米国株は4時台、CMEは5時台の値です。</p>
+      <p><b>米国株が小幅安なのに、先物が大きく上げた理由は取得不可です。</b></p>
     </div>
   </details>
 
